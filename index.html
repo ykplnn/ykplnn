@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Yekta Kaplan - Kişisel Web GIS Portfolyosu. Hakkari merkezli OpenLayers harita uygulaması.">
+    <meta name="author" content="Yekta Kaplan">
+    <title>Yekta Kaplan | Web GIS</title>
+
+    <!-- OpenLayers CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.1.0/ol.css">
+
+    <!-- Özel Stiller -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <!-- Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-brand">
+                <div class="nav-brand-icon">🗺️</div>
+                Web<span>CBS</span>
+            </a>
+            <button id="hamburger" aria-label="Menü"><span></span><span></span><span></span></button>
+            <ul class="nav-links" id="nav-menu">
+                <li><a href="#hakkimda" class="nav-link">Hakkımda</a></li>
+                <li><a href="#hobilerim" class="nav-link">Hobilerim</a></li>
+                <li><a href="#iletisim" class="nav-link">İletişim</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+       HERO — TAM EKRAN HARİTA
+       ============================================================ -->
+    <section id="hero" style="padding: 0; margin: 0; width: 100vw; max-width: 100%;">
+
+        <!-- Harita Konteyneri -->
+        <div id="hero-map"></div>
+
+        <!-- Katman Kontrolleri -->
+        <div class="map-controls">
+            <button id="btn-osm" class="layer-btn active">🗺️ OSM</button>
+            <button id="btn-satellite" class="layer-btn">🛰️ Uydu</button>
+        </div>
+
+        <!-- Koordinat Çubuğu -->
+        <div class="coords-bar">
+            <span class="coords-label">📐</span>
+            <div id="mouse-position"></div>
+        </div>
+
+        <!-- Popup -->
+        <div id="map-popup">
+            <div class="popup-header">
+                <h3 id="popup-title">—</h3>
+                <button id="popup-close" title="Kapat">✕</button>
+            </div>
+            <div id="popup-content"></div>
+        </div>
+
+        <!-- Floating Profil Kartı (Sol Alt) -->
+        <div class="hero-card reveal in" data-d="100">
+
+            <h1 class="hero-card-name">
+                <span class="g">Yekta</span> Kaplan
+            </h1>
+            <p class="hero-card-role">CBS &amp; Web GIS Geliştiricisi</p>
+
+            <div class="hero-card-divider"></div>
+
+            <div class="hero-card-scroll" id="scroll-to-about">
+                <span class="scroll-arrow">↓</span> Daha fazlasını keşfet
+            </div>
+        </div>
+
+        <!-- Güvenli Kaydırma Şeridi (Görünmez Alan) -->
+        <div class="hero-scroll-track" title="Sayfayı Aşağı Kaydır"></div>
+    </section>
+
+    <!-- ============================================================
+       HAKKIMDA
+       ============================================================ -->
+    <section id="hakkimda">
+        <div class="section-inner">
+            <div class="about-grid">
+
+                <!-- Sol: Biografi Metni -->
+                <div class="about-text reveal">
+                    <h2 class="section-title" style="margin-top: 0;">Hakkımda</h2>
+
+                    <p>Merhaba, ben <strong>Yekta Kaplan</strong>.</p>
+                    <p>Web CBS (Web Tabanlı Coğrafi Bilgi Sistemleri) alanında kendimi geliştirmekteyim ve mekânsal
+                        verinin web ortamında sunumu üzerine çalışmalar yapıyorum.</p>
+                    <p>2020 yılında <strong>Konya Teknik Üniversitesi Harita Mühendisliği Bölümü</strong>’nden mezun
+                        oldum. 2023 yılından bu yana <strong>Hakkari Çevre, Şehircilik ve İklim Değişikliği İl
+                            Müdürlüğü</strong>’nde Harita Mühendisi olarak görev yapmaktayım.</p>
+                    <p>PostgreSQL, PostGIS, GeoServer ve OpenLayers gibi teknolojilerle harita tabanlı uygulamalar
+                        geliştirmeyi öğreniyor ve bu alanda uzmanlaşmayı hedefliyorum.</p>
+                    <p>Amacım, klasik web tasarımının ötesine geçerek mekânsal veriyi dinamik ve
+                        etkileşimli biçimde sunabilmektir.</p>
+
+                    <div style="margin-top: 1.5rem;">
+                        <a href="#iletisim" class="btn btn-primary">İletişime Geç</a>
+                    </div>
+                </div>
+
+                <!-- Sağ: Sabit Profil Kartı -->
+                <div class="about-card reveal" data-d="200">
+                    <div class="about-avatar">🗺️</div>
+                    <h3 class="about-card-name">Yekta Kaplan</h3>
+                    <p class="about-card-role">Harita Mühendisi</p>
+
+                    <div class="about-stats">
+                        <div class="stat">
+                            <div class="stat-n">2020</div>
+                            <div class="stat-l">Mezuniyet</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-n" id="exp-years">3</div>
+                            <div class="stat-l">Kurum Deneyimi (Yıl)</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       HOBİLERİM
+       ============================================================ -->
+    <section id="hobilerim" class="sep">
+        <div class="section-inner">
+
+            <div style="text-align: center; margin-bottom: 2.5rem;" class="reveal">
+                <h2 class="section-title">Hobiler &amp; <span class="g">İlgi Alanları</span></h2>
+                <p class="section-sub" style="margin: 0 auto;">Haritada görüntülemek için bir karta tıklayın.</p>
+            </div>
+
+            <div class="hobby-grid">
+                <!-- Kart 1 -->
+                <div class="hobby-card reveal" data-d="100" data-id="1">
+                    <span class="hobby-emoji">⚽</span>
+                    <h3 class="hobby-name">Futbol</h3>
+                    <p class="hobby-desc">Boş zamanlarımda futbol oynarım ve takım sporlarını severim.</p>
+                    <span class="hobby-badge badge-spor">Spor</span>
+                    <div class="hobby-hint">🗺️ Haritada Göster</div>
+                </div>
+
+                <!-- Kart 2 -->
+                <div class="hobby-card reveal" data-d="200" data-id="2">
+                    <span class="hobby-emoji">🏕️</span>
+                    <h3 class="hobby-name">Kamp</h3>
+                    <p class="hobby-desc">Doğada kamp yapmayı ve Cilo Dağları çevresinde vakit geçirmeyi seviyorum.</p>
+                    <span class="hobby-badge badge-doga">Doğa</span>
+                    <div class="hobby-hint">🗺️ Haritada Göster</div>
+                </div>
+
+                <!-- Kart 3 -->
+                <div class="hobby-card reveal" data-d="300" data-id="3">
+                    <span class="hobby-emoji">📷</span>
+                    <h3 class="hobby-name">Fotoğrafçılık</h3>
+                    <p class="hobby-desc">Özellikle doğa ve manzara fotoğrafçılığıyla ilgileniyorum.</p>
+                    <span class="hobby-badge badge-sanat">Sanat</span>
+                    <div class="hobby-hint">🗺️ Haritada Göster</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================================
+       İLETİŞİM
+       ============================================================ -->
+    <section id="iletisim" class="sep">
+        <div class="section-inner">
+
+            <div style="text-align: center; margin-bottom: 3rem;" class="reveal">
+                <h2 class="section-title">İletişim</h2>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Sol: İletişim Kartları -->
+                <div class="contact-cards">
+
+                    <div class="contact-card reveal" data-d="100">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <div class="contact-label">E-posta</div>
+                            <a href="mailto:yektakaplann@gmail.com" class="contact-val">yektakaplann@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-card reveal" data-d="200">
+                        <div class="contact-icon">💻</div>
+                        <div>
+                            <div class="contact-label">GitHub</div>
+                            <a href="https://github.com/ykplnn" class="contact-val" target="_blank">github.com/ykplnn
+                                ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-card reveal hobby-card" data-d="300" data-id="4"
+                        style="cursor:pointer; transition:all var(--tr); background:rgba(8,12,24,0.4); text-align: left;">
+                        <div class="contact-icon">🏢</div>
+                        <div>
+                            <div class="contact-label">Çalıştığı Kurum</div>
+                            <a href="https://hakkari.csb.gov.tr/" target="_blank" class="contact-val"
+                                style="text-decoration: none; display: block; line-height: 1.4;">
+                                Hakkari Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü ↗
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Sağ: Kurum Haritası -->
+                <div class="reveal" data-d="200">
+                    <div class="cmap-box">
+                        <div class="cmap-bar">
+                            <div class="cmap-dot"></div>
+                            <span class="cmap-title">Hakkari, Türkiye — ÇŞB İl Müdürlüğü</span>
+                        </div>
+                        <div id="contact-map"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-inner">
+            <span class="footer-brand">Yekta Kaplan · Web CBS</span>
+            <p class="footer-sub">CBS Sertifika Programı — 2026 · Hacettepe Üniversitesi Yaşam Boyu Öğrenme Merkezi</p>
+            <p class="footer-sub footer-copy">&copy; 2026 Yekta Kaplan</p>
+        </div>
+    </footer>
+
+    <!-- OpenLayers JS (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/ol@10.1.0/dist/ol.js"></script>
+
+    <!-- Uygulama Mantığı (Tek Dosya, file:// uyumlu) -->
+    <script src="./js/main.js"></script>
+
+</body>
+
+</html>

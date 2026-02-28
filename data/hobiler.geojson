@@ -1,0 +1,80 @@
+{
+  "type": "FeatureCollection",
+  "name": "hobiler",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1,
+        "ad": "Futbol Sahası",
+        "kategori": "Spor",
+        "aciklama": "Boş zamanlarımda futbol oynarım ve takım sporlarını severim.",
+        "emoji": "⚽"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.739578,
+          37.565267
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 2,
+        "ad": "Cilo Dağları Kamp Alanı",
+        "kategori": "Doğa",
+        "aciklama": "Doğada kapm yapmayı ve Cilo Dağları çevresinde vakit geçirmeyi seviyorum.",
+        "emoji": "🏕️"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9800,
+          37.5400
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 3,
+        "ad": "Fotoğraf Noktası",
+        "kategori": "Sanat",
+        "aciklama": "Özellikle doğa ve manzara fotoğrafçılığıyla ilgileniyorum.",
+        "emoji": "📷"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.798222,
+          37.501383
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 4,
+        "ad": "Hakkari Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+        "kategori": "İş",
+        "aciklama": "2023 yılından bu yana Harita Mühendisi olarak görev yaptığım kurum.",
+        "emoji": "🏢"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.745003,
+          37.568239
+        ]
+      }
+    }
+  ]
+}
